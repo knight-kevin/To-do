@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f3ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="今日待办">
+    <meta name="format-detection" content="telephone=no">
+    <title>今日待办</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell" aria-label="今日待办应用">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">Today</p>
+          <h1>今日待办</h1>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <section class="composer" aria-label="新增待办">
+        <form id="taskForm" autocomplete="off">
+          <label class="sr-only" for="taskInput">待办内容</label>
+          <input id="taskInput" name="task" type="text" inputmode="text" placeholder="添加一件要完成的事" maxlength="80" required>
+          <button class="primary-button" type="submit" aria-label="添加待办">＋</button>
+        </form>
+        <div class="quick-row" aria-label="快速日期">
+          <button type="button" class="chip is-active" data-due="today">今天</button>
+          <button type="button" class="chip" data-due="tomorrow">明天</button>
+          <button type="button" class="chip" data-due="none">无日期</button>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="任务概览">
+        <div>
+          <span id="remainingCount">0</span>
+          <small>未完成</small>
+        </div>
+        <div>
+          <span id="doneCount">0</span>
+          <small>已完成</small>
+        </div>
+        <div>
+          <span id="streakLabel">0%</span>
+          <small>完成率</small>
+        </div>
+      </section>
+
+      <nav class="filters" aria-label="筛选待办">
+        <button type="button" class="filter is-active" data-filter="all">全部</button>
+        <button type="button" class="filter" data-filter="active">进行中</button>
+        <button type="button" class="filter" data-filter="done">已完成</button>
+      </nav>
+
+      <section class="task-panel" aria-live="polite">
+        <ul class="task-list" id="taskList"></ul>
+        <div class="empty-state" id="emptyState">
+          <strong>今天很清爽。</strong>
+          <span>写下一件小事，就能开始推进。</span>
+        </div>
+      </section>
+
+      <footer class="bottom-actions">
+        <button type="button" id="clearDone">清除已完成</button>
+        <button type="button" id="exportTasks">导出</button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
